@@ -172,7 +172,6 @@ export default function Chat() {
       reader.onload = async (event) => {
         const base64Data = event.target?.result as string;
         
-<<<<<<< HEAD
         // Send via WebSocket using the hook
         sendMessage('', 'image', base64Data, compressedFile.name);
         console.log("✅ Image sent via WebSocket");
@@ -190,39 +189,6 @@ export default function Chat() {
       };
       
       reader.readAsDataURL(compressedFile);
-=======
-        // Send via WebSocket with image data
-        const wsUrl = `ws://localhost:8000/ws/chat/requests/${selectedContact.id}/?token=${localStorage.getItem('accessToken')}`;
-        const ws = new WebSocket(wsUrl);
-        
-        ws.onopen = () => {
-          ws.send(JSON.stringify({
-            content: '',
-            image: base64Data,
-            filename: compressedFile.name,
-            message_type: 'image'
-          }));
-          ws.close();
-        };
-        
-        ws.onerror = (err) => {
-          console.error("WebSocket error:", err);
-          setAlert({ type: 'error', message: 'Failed to send image.' });
-        };
-      };
-      
-      reader.readAsDataURL(compressedFile);
-      setAlert({ type: 'success', message: 'Image sent!' });
-      
-      // Refresh messages after short delay
-      setTimeout(async () => {
-        if (selectedContact) {
-          const data = await ChatService.getMessages(selectedContact.id);
-          setMessages(Array.isArray(data) ? data : (data.results || []));
-          scrollToBottom();
-        }
-      }, 500);
->>>>>>> main
     } catch (error) {
       console.error("❌ Error uploading image", error);
       setAlert({ type: 'error', message: 'Failed to upload image.' });
