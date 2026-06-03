@@ -43,6 +43,13 @@ coverage/
 htmlcov/
 .coverage
 
+# Never Remove these files from the .gitignore
+db.sqlite3
+backend/media/
+frontend/package-lock.json
+frontend_issues_scan.md
+superuser.txt
+
 # Compressed files
 *.zip
 *.gz
