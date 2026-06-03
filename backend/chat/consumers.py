@@ -71,15 +71,10 @@ class ChatConsumer(AsyncWebsocketConsumer):
             # Build response payload
             response_data = {
                 "id": message_obj.id,
-<<<<<<< HEAD
                 "content": message_obj.content,  # Use 'content' to match frontend expectation
                 "message": message_obj.content,  # Keep 'message' for backwards compatibility
                 "sender": message_obj.sender.id,  # Use 'sender' to match frontend
                 "sender_id": message_obj.sender.id,  # Keep 'sender_id' for backwards compatibility
-=======
-                "message": message_obj.content,
-                "sender_id": message_obj.sender.id,
->>>>>>> main
                 "sender_name": str(message_obj.sender),
                 "timestamp": message_obj.timestamp.isoformat(),
                 "message_type": message_obj.message_type,
