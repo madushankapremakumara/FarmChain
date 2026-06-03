@@ -205,20 +205,21 @@ export default function Chat() {
     if (!selectedContact || !finalPriceAmount || !finalPriceQuantity) return;
 
     try {
+      // Send via REST API first to persist
       await ChatService.sendFinalPriceOffer(
         selectedContact.id,
         parseFloat(finalPriceAmount),
         parseFloat(finalPriceQuantity)
       );
+      
+      // Also send via WebSocket for real-time update
+      const description = `Final offer: ${finalPriceQuantity}kg at LKR ${finalPriceAmount}/kg`;
+      sendMessage(description, 'final_price');
+      
       setAlert({ type: 'success', message: 'Final price offer sent!' });
       setShowFinalPriceModal(false);
       setFinalPriceAmount('');
       setFinalPriceQuantity('');
-      
-      // Refresh messages
-      const data = await ChatService.getMessages(selectedContact.id);
-      setMessages(Array.isArray(data) ? data : (data.results || []));
-      scrollToBottom();
     } catch (error) {
       setAlert({ type: 'error', message: 'Failed to send final price offer.' });
     }
